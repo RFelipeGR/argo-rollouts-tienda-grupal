@@ -1,0 +1,9 @@
+.git
+.tools
+__pycache__
+*.pyc
+panel
+k8s
+tests
+*.ps1
+README.md

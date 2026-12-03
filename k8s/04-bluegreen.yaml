@@ -1,0 +1,45 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Rollout
+metadata:
+  name: tienda-bluegreen
+  namespace: argo-demo-grupo
+spec:
+  replicas: 2
+  revisionHistoryLimit: 4
+  progressDeadlineSeconds: 180
+  selector:
+    matchLabels:
+      app: tienda-bluegreen
+  template:
+    metadata:
+      labels:
+        app: tienda-bluegreen
+    spec:
+      containers:
+      - name: tienda
+        image: tienda-argo:v1
+        imagePullPolicy: Never
+        ports:
+        - name: http
+          containerPort: 8080
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: http
+          periodSeconds: 2
+        resources:
+          requests:
+            cpu: 20m
+            memory: 24Mi
+          limits:
+            cpu: 200m
+            memory: 96Mi
+  strategy:
+    blueGreen:
+      activeService: tienda-activa
+      previewService: tienda-preview
+      autoPromotionEnabled: false
+      scaleDownDelaySeconds: 30
+      prePromotionAnalysis:
+        templates:
+        - templateName: verificar-pago

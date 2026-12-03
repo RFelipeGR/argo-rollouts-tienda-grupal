@@ -1,0 +1,38 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: tienda-canary
+  namespace: argo-demo-grupo
+spec:
+  selector:
+    app: tienda-canary
+  ports:
+  - name: http
+    port: 80
+    targetPort: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: tienda-activa
+  namespace: argo-demo-grupo
+spec:
+  selector:
+    app: tienda-bluegreen
+  ports:
+  - name: http
+    port: 80
+    targetPort: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: tienda-preview
+  namespace: argo-demo-grupo
+spec:
+  selector:
+    app: tienda-bluegreen
+  ports:
+  - name: http
+    port: 80
+    targetPort: 8080
